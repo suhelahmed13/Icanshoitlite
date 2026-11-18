@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="IE=edge">
+  <meta name="viewport" content="width=1170, initial-scale=0.3, maximum-scale=5.0, user-scalable=yes">
+  <title>Police Clearance Certificate</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" type="text/css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* Base Styles & Background */
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: #e8fff3 url("r/pcc/500/files/static/v50/body_bg.png") !important;
+      max-width: 1170px;
+      margin: 0 auto;
+      font-family: "SolaimanLipi", Helvetica Neue, Helvetica, Arial, sans-serif;
+      color: #000;
+      overflow-x: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    td, p, div, span, li { font-family: "SolaimanLipi", Helvetica Neue, Helvetica, Arial, sans-serif; }
+
+    /* Header */
+    .t-Header { max-width: 1162px; margin: 0 auto; }
+    .header-branding {
+      background-color: #fff;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    .police-logo { height: 50px; width: auto; }
+
+    /* Body */
+    .t-Body { background: #e4e1e1; }
+    .t-Body-content { padding-bottom: 25px !important; }
+    .container { width: 100%; padding: 0 15px; }
+    .row { display: flex; flex-wrap: wrap; margin: 0 -15px; }
+    .col { padding: 0 15px; }
+    .col-10 { width: 83.333%; }
+
+    /* Region */
+    .t-Region {
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 2px rgba(0, 0, 0, 0.21);
+      background: #fff;
+      margin-bottom: 20px;
+    }
+    .t-Region-header {
+      background: linear-gradient(#f3f3f3, #d2d2d2);
+      padding: 1.3rem 1.2rem;
+    }
+    .t-Region-title {
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #000 !important;
+      margin: 0;
+    }
+
+    /* Certificate */
+    .main {
+      background-repeat: no-repeat;
+      background-position: center center;
+      width: 580px;
+      margin: 0 auto;
+    }
+    .font_size { font-size: 15px; }
+
+    /* Gov Logo Inside Certificate */
+    #img { width: 100px; margin: 0 auto; }
+    #img img { width: 100px; height: auto; }
+
+    .text_p { text-align: center; }
+    .text_p p { font-size: 22px; margin: 0; }
+
+    /* QR Code */
+    #qrcode {
+      float: left;
+      width: 100px;
+      height: 100px;
+    }
+    #qrcode img {
+      width: 100%;
+      height: auto;
+      border: 10px solid #ffffff;
+    }
+
+    /* Print Button */
+    .print-btn { text-align: right; margin-bottom: 10px; }
+    .print-btn img { margin-right: 15px; width: 40px; cursor: pointer; }
+
+    /* Disclaimer */
+    .disclaimer {
+      font-style: italic;
+      background-position: center center;
+      width: 580px;
+      margin: 0 auto;
+      font-size: 11px;
+      color: red;
+      text-align: justify;
+    }
+
+    /* Footer */
+    .footer { text-align: center; color: #fff; padding: 20px 0; font-size: 13px; }
+    .footer a { color: #fff; }
+
+    /* Accessibility Widget */
+    .accessibility-widget { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+    .accessibility-float {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: #216bb9; color: #fff; border: none; font-size: 24px;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .accessibility-card {
+      display: none; position: absolute; bottom: 60px; right: 0;
+      width: 280px; background: #fff; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25); padding: 15px;
+    }
+    .accessibility-card.open { display: block; }
+    .a11y-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .a11y-header h3 { margin: 0; font-size: 16px; }
+    .a11y-header-right { display: flex; gap: 8px; align-items: center; }
+    .lang-toggle { display: flex; gap: 4px; }
+    .lang-btn {
+      border: 1px solid #ccc; background: #f5f5f5; padding: 2px 8px;
+      font-size: 12px; cursor: pointer; border-radius: 3px;
+    }
+    .lang-btn.active { background: #216bb9; color: #fff; border-color: #216bb9; }
+    #accessibility-close { background: none; border: none; font-size: 18px; cursor: pointer; color: #666; }
+    .a11y-section-label { font-size: 12px; font-weight: bold; color: #444; margin: 10px 0 5px; }
+    .font-controls { display: flex; gap: 8px; }
+    .font-controls button {
+      flex: 1; padding: 6px; border: 1px solid #ccc;
+      background: #f5f5f5; cursor: pointer; border-radius: 3px; font-size: 14px;
+    }
+    .toggle-item { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+    .a11y-reset {
+      width: 100%; margin-top: 10px; padding: 6px;
+      background: #d9534f; color: #fff; border: none; border-radius: 3px; cursor: pointer;
+    }
+    .screen-reader-link { display: block; margin-top: 8px; font-size: 12px; color: #216bb9; }
+
+    /* Skip Navigation */
+    .skip-nav { position: absolute; top: 0; left: 0; }
+    .skip-link {
+      position: absolute; left: -9999px; background: #216bb9;
+      color: #fff; padding: 8px 12px; z-index: 10000;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* Print Media Query */
+    @media print {
+      body { background: #fff !important; }
+      .t-Header, .print-btn, .footer, .accessibility-widget,
+      .skip-nav, .disclaimer { display: none !important; }
+      .t-Region { border: none; box-shadow: none; }
+      .t-Body { background: #fff; }
+      .main { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Navigation -->
+  <nav class="skip-nav" role="navigation" aria-label="Skip Navigation">
+    <a class="skip-link" href="#main-content">Skip to Main Content</a>
+    <a class="skip-link" href="#accessibility-card">Go to Accessibility</a>
+  </nav>
+
+  <!-- Accessibility Widget -->
+  <div class="accessibility-widget" role="complementary" aria-label="Accessibility Options">
+    <button type="button" class="accessibility-float" id="accessibility-btn"
+      title="Accessibility" aria-label="Accessibility Options"
+      aria-expanded="false" aria-controls="accessibility-card">
+      <i class="ph ph-wheelchair-motion" aria-hidden="true"></i>
+    </button>
+    <div class="accessibility-card" id="accessibility-card"
+      role="dialog" aria-modal="true" aria-labelledby="a11y-card-title">
+      <div class="a11y-header">
+        <h3 id="a11y-card-title" tabindex="-1">Accessibility</h3>
+        <div class="a11y-header-right">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" id="lang-en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" id="lang-bn" aria-pressed="false">বাং</button>
+          </div>
+          <button type="button" id="accessibility-close" aria-label="Close" title="Close">
+            <i class="ph ph-x-circle" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="a11y-body">
+        <div class="a11y-section-label">Font Size</div>
+        <div class="font-controls">
+          <button id="font-increase" type="button" aria-label="Increase font size">A+</button>
+          <button id="font-decrease" type="button" aria-label="Decrease font size">A−</button>
+        </div>
+        <div class="a11y-section-label">Display</div>
+        <div class="toggle-item">
+          <input type="checkbox" id="monochrome" role="switch" aria-checked="false">
+          <label for="monochrome">Monochrome</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="inverted" role="switch" aria-checked="false">
+          <label for="inverted">Inverted</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="bigCursor" role="switch" aria-checked="false">
+          <label for="bigCursor">Big Cursor</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="highlightLinks" role="switch" aria-checked="false">
+          <label for="highlightLinks">Highlight Links</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="highlightHeadings" role="switch" aria-checked="false">
+          <label for="highlightHeadings">Highlight Headings</label>
+        </div>
+        <div class="toggle-item">
+          <input type="checkbox" id="readingGuideCheckbox" role="switch" aria-checked="false">
+          <label for="readingGuideCheckbox">Reading Guide</label>
+        </div>
+        <button type="button" class="a11y-reset" aria-label="Reset all settings">Reset</button>
+        <a class="screen-reader-link" target="_blank" rel="noreferrer noopener"
+          href="https://www.nvaccess.org/files/nvda/releases/2020.4/nvda_2020.4.exe">
+          Download Screen Reader
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header with Police Logo -->
+  <header class="t-Header">
+    <div class="header-branding">
+      <a href="#">
+        <img src="https://pcc.police.gov.bd/ords/r/pcc/500/files/static/v50/PCMS_app_logo.png" alt="Bangladesh Police Logo" class="police-logo">
+      </a>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div class="t-Body" id="main-content">
+    <div class="t-Body-content">
+      <div class="container">
+        <div class="row">
+          <div class="col col-10">
+
+            <!-- Print Button -->
+            <div class="print-btn">
+              <a href="#" id="btnPrint">
+                <img src="https://pcc.police.gov.bd/i/menu/printer_64.gif" alt="Print">
+              </a>
+            </div>
+
+            <!-- Certificate -->
+            <div id="printID">
+              <div class="t-Region">
+                <div class="t-Region-header">
+                  <h2 class="t-Region-title">Police Clearance Certificate</h2>
+                </div>
+                <div class="t-Region-body" style="padding: 20px;">
+
+                  <div class="main">
+                    <!-- Government of Bangladesh Logo -->
+                    <div id="img">
+                      <img src="https://res.cloudinary.com/jvc6fbo2/image/upload/v1794940136/Bangladesh-Logo-Vector.svg-.png" alt="Government of Bangladesh Logo">
+                    </div>
+
+                    <div class="text_p">
+                      <p><b>GOVERNMENT OF THE PEOPLE'S REPUBLIC OF<br>BANGLADESH</b></p>
+                    </div>
+
+                    <!-- QR Code -->
+                    <div id="qrcode" title="PCC">
+                      <img src="https://res.cloudinary.com/jvc6fbo2/image/upload/v1794168522/55523221.gif" alt="QR Code">
+                    </div>
+
+                    <div style="text-align:center; margin-right: 80px;">
+                      <p class="font_size">Zakiganj Police Station</p>
+                      <p class="font_size">Sylhet</p>
+                    </div>
+
+                    <table width="100%" border="0">
+                      <tr>
+                        <td class="font_size">Ref No. 1BW1MGM</td>
+                        <td class="font_size" style="text-align:right;">Dated: 10-NOV-26</td>
+                      </tr>
+                    </table>
+
+                    <div>
+                      <p style="text-align:center; font-size:18px;"><b>POLICE CLEARANCE CERTIFICATE</b></p>
+                      <br>
+                      <p class="font_size" style="text-align: justify;">
+                        The character and antecedents of <b>REDWANUL HAQ KHAN</b>
+                        son/daughter of <b>MD ABDUL KUDDUS KHAN</b>
+                        Village/Area: <b>SHIRAJPUR</b>, P/O: <b>BADE DEWRAIL</b>,
+                        Post Code: <b>3190</b>, P/S: <b>Zakiganj</b>, District: <b>Sylhet</b>
+                        holder of Bangladesh International Passport No. <b>A16430689</b>
+                        Issued at <b>DIP/DHAKA</b> on <b>10-OCT-24</b> have been verified
+                        and there is no adverse information against him/her on record.
+                      </p>
+                      <p class="font_size" style="text-align: justify;">
+                        This certificate is issued in pursuance of Ministry of Home Affairs
+                        Memo No. Nirdesh-2/75-Pt. 2152-Bohi(1), dated the 19th May, 1977.
+                      </p>
+                    </div>
+                    <br><br><br><br>
+
+                    <table width="100%" border="0">
+                      <tr>
+                        <td class="font_size">
+                          Superintendent of Police<br>
+                          District Special Branch Sylhet
+                        </td>
+                        <td class="font_size" style="text-align:center;">Seal.</td>
+                        <td class="font_size" style="text-align:right;">
+                          Officer-in-Charge.<br>
+                          Zakiganj Police Station.
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+
+                  <br>
+                  <div>
+                    <p class="disclaimer">
+                      This is a digital copy of the unsigned certificate issued by Bangladesh Police
+                      Online Police Clearance Management System. The printed original must contain
+                      seal and signature of the designated officials.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="container">
+        <div class="row">
+          <div class="col col-12">
+            <div class="footer">
+              <p>
+                Copyright &copy; 2016-2026 all rights reserved by
+                <a href="https://www.police.gov.bd" target="_blank">Bangladesh Police</a> &amp;
+                <a href="https://www.a2i.pmo.gov.bd" target="_blank">a2i</a>.
+                Maintained by
+                <a href="https://www.perkyrabbit.com" target="_blank">Perky Rabbit Corporation Ltd.</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Print Functionality
+    document.getElementById('btnPrint').addEventListener('click', function (e) {
+      e.preventDefault();
+      var divContents = document.getElementById('printID').innerHTML;
+      var printWindow = window.open('', '', 'height=600,width=900');
+      printWindow.document.write('<html><head><title>Police Clearance Certificate</title>');
+      printWindow.document.write('<style>');
+      printWindow.document.write('body{font-family:"SolaimanLipi",Arial,sans-serif;}');
+      printWindow.document.write('.main{width:580px;margin:0 auto;}');
+      printWindow.document.write('.font_size{font-size:15px;}');
+      printWindow.document.write('table{width:100%;border-collapse:collapse;}');
+      printWindow.document.write('.text_p{text-align:center;}');
+      printWindow.document.write('#img{width:100px;margin:0 auto;}');
+      printWindow.document.write('#img img{width:100px;}');
+      printWindow.document.write('#qrcode{width:100px;height:100px;float:left;}');
+      printWindow.document.write('#qrcode img{width:100%;height:auto;border:10px solid #fff;}');
+      printWindow.document.write('.disclaimer{font-style:italic;width:580px;margin:0 auto;font-size:11px;color:red;}');
+      printWindow.document.write('</style></head><body>');
+      printWindow.document.write(divContents);
+      printWindow.document.write('</body></html>');
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+    });
+
+    // Accessibility Widget Toggle
+    var a11yBtn = document.getElementById('accessibility-btn');
+    var a11yCard = document.getElementById('accessibility-card');
+    var a11yClose = document.getElementById('accessibility-close');
+
+    a11yBtn.addEventListener('click', function () {
+      var isOpen = a11yCard.classList.toggle('open');
+      a11yBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    a11yClose.addEventListener('click', function () {
+      a11yCard.classList.remove('open');
+      a11yBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Font Size Controls
+    var fontStep = 0;
+    document.getElementById('font-increase').addEventListener('click', function () {
+      if (fontStep < 5) {
+        fontStep++;
+        document.body.style.fontSize = (100 + fontStep * 10) + '%';
+      }
+    });
+    document.getElementById('font-decrease').addEventListener('click', function () {
+      if (fontStep > -3) {
+        fontStep--;
+        document.body.style.fontSize = (100 + fontStep * 10) + '%';
+      }
+    });
+
+    // Display Toggles
+    document.getElementById('monochrome').addEventListener('change', function () {
+      document.body.style.filter = this.checked ? 'grayscale(100%)' : '';
+    });
+    document.getElementById('inverted').addEventListener('change', function () {
+      document.body.style.filter = this.checked ? 'invert(100%)' : '';
+    });
+    document.getElementById('bigCursor').addEventListener('change', function () {
+      document.body.style.cursor = this.checked ? 'url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJibGFjayIgZD0iTTcgMmw2IDE2IDItNyA3LTJ6Ii8+PC9zdmc+), auto' : '';
+    });
+    document.getElementById('highlightLinks').addEventListener('change', function () {
+      document.querySelectorAll('a').forEach(function (a) {
+        a.style.backgroundColor = this.checked ? 'yellow' : '';
+        a.style.textDecoration = this.checked ? 'underline' : '';
+      }, this);
+    });
+    document.getElementById('highlightHeadings').addEventListener('change', function () {
+      document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (h) {
+        h.style.backgroundColor = this.checked ? 'lightyellow' : '';
+        h.style.outline = this.checked ? '2px dashed orange' : '';
+      }, this);
+    });
+
+    // Reading Guide
+    var readingGuide = null;
+    document.getElementById('readingGuideCheckbox').addEventListener('change', function () {
+      if (this.checked) {
+        readingGuide = document.createElement('div');
+        readingGuide.id = 'readingGuide';
+        readingGuide.style.cssText =
+          'position:fixed;left:0;right:0;height:40px;background:rgba(255,255,0,0.2);' +
+          'border-top:2px solid orange;border-bottom:2px solid orange;' +
+          'pointer-events:none;z-index:9998;';
+        document.body.appendChild(readingGuide);
+        document.addEventListener('mousemove', moveReadingGuide);
+      } else {
+        if (readingGuide) readingGuide.remove();
+        document.removeEventListener('mousemove', moveReadingGuide);
+      }
+    });
+    function moveReadingGuide(e) {
+      if (readingGuide) readingGuide.style.top = (e.clientY - 20) + 'px';
+    }
+
+    // Reset Accessibility Settings
+    document.querySelector('.a11y-reset').addEventListener('click', function () {
+      document.body.style.fontSize = '';
+      document.body.style.filter = '';
+      document.body.style.cursor = '';
+      document.querySelectorAll('.toggle-item input[type=checkbox]').forEach(function (cb) {
+        cb.checked = false;
+      });
+      if (readingGuide) {
+        readingGuide.remove();
+        readingGuide = null;
+      }
+      document.querySelectorAll('a').forEach(function (a) {
+        a.style.backgroundColor = '';
+      });
+      document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (h) {
+        h.style.backgroundColor = '';
+        h.style.outline = '';
+      });
+      fontStep = 0;
+    });
+
+    // Language Toggle (Visual only)
+    document.getElementById('lang-en').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('lang-bn').classList.remove('active');
+    });
+    document.getElementById('lang-bn').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('lang-en').classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
